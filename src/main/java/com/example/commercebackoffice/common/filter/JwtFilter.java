@@ -32,7 +32,7 @@ public class JwtFilter extends OncePerRequestFilter {
         String requestURL = request.getRequestURI();
 
         if (requestURL.equals("/auth/login") || requestURL.equals("/admins/signup")
-                || antPathMatcher.match("/swagger-ui/**", requestURL) ||
+                || antPathMatcher.match("/swagger-ui/**", requestURL) || requestURL.equals("/auth/refresh") ||
                 antPathMatcher.match("/v3/api-docs/**", requestURL) || antPathMatcher.match("/swagger-ui.html/**", requestURL)
         ) {
             filterChain.doFilter(request, response);
@@ -53,7 +53,7 @@ public class JwtFilter extends OncePerRequestFilter {
         }
 
         String jwt = authorizationHeader.substring(7);
-        if (jwt.isBlank() || !jwtUtil.validateToken(jwt)) {
+        if (jwt.isBlank() || !jwtUtil.validateAccessToken(jwt)) {
             sendUnauthorizedResponse(response);
             return;
         }

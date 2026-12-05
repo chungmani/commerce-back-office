@@ -37,7 +37,7 @@ public class SecurityConfig {
                         .sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .addFilterBefore(jwtFilter, SecurityContextHolderAwareRequestFilter.class)
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/auth/login", "/admins/signup", "/swagger-ui.html/**", "/swagger-ui/**", "/v3/api-docs/**").permitAll()
+                        .requestMatchers("/auth/login", "/admins/signup", "/swagger-ui.html/**", "/swagger-ui/**", "/v3/api-docs/**", "/auth/refresh").permitAll()
                         .requestMatchers("/admins/me/**", "/dashboard/**", "/auth/logout").authenticated()
                         .requestMatchers("/orders/**").hasAnyRole("CS_ADMIN", "OPERATION_ADMIN", "SUPER_ADMIN")
                         .requestMatchers("/products/**", "/reviews/**").hasAnyRole("OPERATION_ADMIN", "SUPER_ADMIN")
